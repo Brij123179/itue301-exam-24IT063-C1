@@ -29,7 +29,7 @@ export default function NavBar() {
             </Link>
           )}
 
-          {token && role !== 'doctor' && (
+          {token && role === 'patient' && (
             <>
               <Link
                 to="/book"
@@ -52,6 +52,15 @@ export default function NavBar() {
               className={`nav-link ${location.pathname === '/doctor' ? 'active' : ''}`}
             >
               Doctor Panel
+            </Link>
+          )}
+
+          {token && role === 'admin' && (
+            <Link
+              to="/api-verify"
+              className={`nav-link ${location.pathname === '/api-verify' ? 'active' : ''}`}
+            >
+              API Verify
             </Link>
           )}
         </nav>

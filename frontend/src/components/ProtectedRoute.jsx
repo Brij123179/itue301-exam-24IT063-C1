@@ -9,7 +9,13 @@ export default function ProtectedRoute({ children, requiredRole }) {
   }
 
   if (requiredRole && role !== requiredRole) {
-    return <Navigate to="/my-appointments" replace />;
+    const fallback =
+      requiredRole === 'doctor'
+        ? '/my-appointments'
+        : role === 'doctor'
+        ? '/doctor'
+        : '/my-appointments';
+    return <Navigate to={fallback} replace />;
   }
 
   return children;

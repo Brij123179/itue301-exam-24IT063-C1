@@ -23,7 +23,7 @@ function getTodayDateString() {
 }
 
 export default function BookAppointmentPage() {
-  const { token, logout } = useAuth();
+  const { token, role, user, logout } = useAuth();
   const navigate = useNavigate();
 
   const [doctors, setDoctors] = useState([]);
@@ -110,6 +110,24 @@ export default function BookAppointmentPage() {
       </div>
 
       <div className="card" style={{ maxWidth: '680px' }}>
+        {role && role !== 'patient' && (
+          <div className="alert alert-error">
+            You are signed in as <strong>{role}</strong> ({user?.email}). Only{' '}
+            <strong>patient</strong> accounts can book appointments.{' '}
+            <button
+              type="button"
+              className="btn btn-outline btn-sm"
+              style={{ marginLeft: '0.5rem' }}
+              onClick={() => {
+                logout();
+                navigate('/');
+              }}
+            >
+              Switch to Patient Login
+            </button>
+          </div>
+        )}
+
         {error && <div className="alert alert-error">{error}</div>}
 
         {bookedInfo && (

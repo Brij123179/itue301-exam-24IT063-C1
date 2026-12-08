@@ -16,7 +16,7 @@ const STATUS_OPTIONS = [
 const VISIT_TYPE_OPTIONS = ['All', 'in-person', 'video'];
 
 export default function MyAppointmentsPage() {
-  const { token, logout } = useAuth();
+  const { token, role, user, logout } = useAuth();
   const navigate = useNavigate();
 
   const [appointments, setAppointments] = useState([]);
@@ -134,6 +134,16 @@ export default function MyAppointmentsPage() {
           </select>
         </div>
       </div>
+
+      {role && role !== 'patient' && (
+        <div className="alert alert-error">
+          You are signed in as <strong>{role}</strong> ({user?.email}). Personal appointments are
+          only accessible to <strong>patient</strong> accounts.{' '}
+          <Link to="/doctor" style={{ textDecoration: 'underline', fontWeight: 700, marginLeft: '0.4rem' }}>
+            Go to Doctor Panel
+          </Link>
+        </div>
+      )}
 
       {actionError && <div className="alert alert-error">{actionError}</div>}
 

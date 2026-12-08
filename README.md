@@ -77,6 +77,7 @@ itue301-exam-24IT063-C1/
 - **Patient:** `patient@medislot.com` / `Patient@123` (role: `patient`)
 - **Second Patient:** `riya@medislot.com` / `Patient@123` (role: `patient`)
 - **Doctor:** `doctor@medislot.com` / `Doctor@123` (role: `doctor`)
+- **Admin:** `admin@medislot.com` / `Admin@123` (role: `admin` — accesses `/api-verify` verification console)
 
 ---
 
@@ -141,7 +142,7 @@ This API reaches **Level 2 (HTTP Verbs + Resource URIs + Status Codes)** of the 
 | Build Stage | Main JS Bundle | Main JS Size (Raw / Gzip) | Separate `DoctorPanel` Chunk |
 | :--- | :--- | :--- | :--- |
 | **Before `React.lazy`** (static import) | `dist/assets/index-DTsiccgN.js` | **185.21 kB** (gzip: 59.30 kB) | None (bundled in main JS) |
-| **After `React.lazy` + `Suspense`** | `dist/assets/index-6U7QGxcR.js` | **182.62 kB** (gzip: 59.00 kB) | `dist/assets/DoctorPanel-ByDN8iek.js` (**4.09 kB**, gzip: 1.48 kB) |
+| **After `React.lazy` + `Suspense`** | `dist/assets/index-B0JGiToC.js` | **184.20 kB** (gzip: 59.28 kB) | `dist/assets/DoctorPanel-_7Rlarks.js` (**4.09 kB**, gzip: 1.48 kB) |
 
 ---
 

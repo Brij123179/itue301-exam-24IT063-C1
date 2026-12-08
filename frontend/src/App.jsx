@@ -7,6 +7,7 @@ import BookAppointmentPage from './pages/BookAppointmentPage';
 import MyAppointmentsPage from './pages/MyAppointmentsPage';
 
 const DoctorPanel = lazy(() => import('./pages/DoctorPanel'));
+const ApiVerifyPage = lazy(() => import('./pages/ApiVerifyPage'));
 
 export default function App() {
   return (
@@ -15,6 +16,22 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<LoginPage />} />
+          <Route
+            path="/api-verify"
+            element={
+              <ProtectedRoute requiredRole="admin">
+                <Suspense
+                  fallback={
+                    <div className="page-container">
+                      <div className="loading-state">Loading API verification console…</div>
+                    </div>
+                  }
+                >
+                  <ApiVerifyPage />
+                </Suspense>
+              </ProtectedRoute>
+            }
+          />
           <Route
             path="/book"
             element={

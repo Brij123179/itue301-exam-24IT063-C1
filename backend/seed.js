@@ -97,6 +97,21 @@ async function seed() {
       { upsert: true, new: true, runValidators: true }
     );
 
+    const adminPassword = await bcrypt.hash('Admin@123', 10);
+    await User.findOneAndUpdate(
+      { email: 'admin@medislot.com' },
+      {
+        $set: {
+          name: 'Clinic Admin',
+          email: 'admin@medislot.com',
+          password: adminPassword,
+          phone: '9000000000',
+          role: 'admin',
+        },
+      },
+      { upsert: true, new: true, runValidators: true }
+    );
+
     const existingAppointments = await Appointment.countDocuments();
     if (existingAppointments === 0) {
       const now = new Date();
@@ -143,6 +158,7 @@ async function seed() {
     console.log('       Doctor  -> doctor@medislot.com / Doctor@123 (role: doctor)');
     console.log('       Patient -> patient@medislot.com / Patient@123 (role: patient)');
     console.log('       Patient -> riya@medislot.com / Patient@123 (role: patient)');
+    console.log('       Admin   -> admin@medislot.com / Admin@123 (role: admin)');
   } catch (err) {
     console.error('[SEED] Failed:', err.message);
     process.exitCode = 1;

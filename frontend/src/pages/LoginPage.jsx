@@ -27,7 +27,14 @@ export default function LoginPage() {
           : await api.register({ name, email, phone, password });
 
       login(data.user, data.token);
-      navigate(data.user?.role === 'doctor' ? '/doctor' : '/my-appointments');
+      const userRole = data.user?.role;
+      navigate(
+        userRole === 'doctor'
+          ? '/doctor'
+          : userRole === 'admin'
+          ? '/api-verify'
+          : '/my-appointments'
+      );
     } catch (err) {
       setError(err.message || 'Authentication failed. Please check your details.');
     } finally {
@@ -45,12 +52,23 @@ export default function LoginPage() {
           </p>
           <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
             <Link
-              to={role === 'doctor' ? '/doctor' : '/my-appointments'}
+              to={
+                role === 'doctor'
+                  ? '/doctor'
+                  : role === 'admin'
+                  ? '/api-verify'
+                  : '/my-appointments'
+              }
               className="btn btn-primary"
             >
-              Go to {role === 'doctor' ? 'Doctor Panel' : 'My Appointments'}
+              Go to{' '}
+              {role === 'doctor'
+                ? 'Doctor Panel'
+                : role === 'admin'
+                ? 'API Verify'
+                : 'My Appointments'}
             </Link>
-            {role !== 'doctor' && (
+            {role === 'patient' && (
               <Link to="/book" className="btn btn-outline">
                 Book Appointment
               </Link>
@@ -175,6 +193,9 @@ export default function LoginPage() {
           </div>
           <div>
             <strong>Seeded Doctor:</strong> doctor@medislot.com / Doctor@123
+          </div>
+          <div>
+            <strong>Seeded Admin:</strong> admin@medislot.com / Admin@123
           </div>
         </div>
       </div>
