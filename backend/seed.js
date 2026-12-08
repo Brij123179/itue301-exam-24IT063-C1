@@ -9,6 +9,7 @@ dotenv.config({ path: path.join(__dirname, '..', '.env') });
 const connectDB = require('./config/db');
 const Doctor = require('./models/Doctor');
 const User = require('./models/User');
+const Appointment = require('./models/Appointment');
 
 const SEED_DOCTORS = [
   {
@@ -41,12 +42,14 @@ async function seed() {
   try {
     await connectDB();
 
+    const doctorDocs = [];
     for (const docData of SEED_DOCTORS) {
-      await Doctor.findOneAndUpdate(
+      const doc = await Doctor.findOneAndUpdate(
         { name: docData.name },
         { $set: docData },
         { upsert: true, new: true, runValidators: true }
       );
+      doctorDocs.push(doc);
     }
     console.log(`[SEED] Upserted ${SEED_DOCTORS.length} doctors (including 1 unavailable).`);
 
@@ -66,7 +69,7 @@ async function seed() {
     );
 
     const patientPassword = await bcrypt.hash('Patient@123', 10);
-    await User.findOneAndUpdate(
+    const primaryPatient = await User.findOneAndUpdate(
       { email: 'patient@medislot.com' },
       {
         $set: {
@@ -93,6 +96,48 @@ async function seed() {
       },
       { upsert: true, new: true, runValidators: true }
     );
+
+    const existingAppointments = await Appointment.countDocuments();
+    if (existingAppointments === 0) {
+      const now = new Date();
+      const todayUtc = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+      const tomorrowUtc = new Date(todayUtc.getTime() + 86400000);
+      const dayAfterUtc = new Date(todayUtc.getTime() + 2 * 86400000);
+
+      await Appointment.insertMany([
+        {
+          appointmentNo: 'MS20261208001',
+          patientId: primaryPatient._id,
+          doctorId: doctorDocs[0]._id,
+          date: tomorrowUtc,
+          timeSlot: '09:30',
+          visitType: 'video',
+          fee: Math.round(doctorDocs[0].consultationFee * 0.8),
+          status: 'booked',
+        },
+        {
+          appointmentNo: 'MS20261208002',
+          patientId: primaryPatient._id,
+          doctorId: doctorDocs[1]._id,
+          date: dayAfterUtc,
+          timeSlot: '11:00',
+          visitType: 'in-person',
+          fee: doctorDocs[1].consultationFee,
+          status: 'checked-in',
+        },
+        {
+          appointmentNo: 'MS20261208003',
+          patientId: primaryPatient._id,
+          doctorId: doctorDocs[2]._id,
+          date: todayUtc,
+          timeSlot: '10:30',
+          visitType: 'video',
+          fee: Math.round(doctorDocs[2].consultationFee * 0.8),
+          status: 'completed',
+        },
+      ]);
+      console.log('[SEED] Inserted 3 sample appointments for Aarav Patel.');
+    }
 
     console.log('[SEED] Upserted demo accounts:');
     console.log('       Doctor  -> doctor@medislot.com / Doctor@123 (role: doctor)');
