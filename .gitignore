@@ -22,6 +22,9 @@ npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
 
+# Local report screenshots
+screenshots/
+
 # OS & editor files
 .DS_Store
 Thumbs.db
