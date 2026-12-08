@@ -25,6 +25,18 @@
     },
     {
       "name": "2. Auth - Login Patient",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.token) pm.collectionVariables.set('patientToken', json.token);"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
@@ -37,6 +49,18 @@
     },
     {
       "name": "3. Auth - Login Doctor",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.token) pm.collectionVariables.set('doctorToken', json.token);"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
@@ -49,6 +73,21 @@
     },
     {
       "name": "4. Doctors - List Doctors (X-Cache MISS/HIT)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (Array.isArray(json.doctors)) {",
+              "  const avail = json.doctors.find(d => d.isAvailable) || json.doctors[0];",
+              "  if (avail) pm.collectionVariables.set('doctorId', avail._id);",
+              "}"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "GET",
         "url": "{{baseUrl}}/doctors"
@@ -66,6 +105,20 @@
     },
     {
       "name": "6. Appointments - Book Video Visit (201 / 409 on repeat)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.appointment && json.appointment._id) {",
+              "  pm.collectionVariables.set('appointmentId', json.appointment._id);",
+              "}"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "POST",
         "header": [
