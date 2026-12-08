@@ -22,8 +22,9 @@ npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
 
-# Local report screenshots
+# Local report screenshots & generated PDF submission
 screenshots/
+*_SetB_Report.pdf
 
 # OS & editor files
 .DS_Store
